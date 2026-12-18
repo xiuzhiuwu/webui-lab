@@ -341,20 +341,124 @@ git push -u origin main
 
 ## W02 Learning Log
 
+# W02 Learning Log
 
-### AI Concept Question
+## 1. 本週 Project Goal
+建立一個容易理解、版面完整且可操作的 StudyFlow Web UI，並保留後續擴充功能的清楚結構。
 
-```text
-為什麼不應該整個網站全部用<div>？
-請比較：
-<div>
-<section>
-<article>
-<nav>
-<main>
+## 2. 本週完成
+- [x] 使用語意化 HTML 建立番茄鐘、任務清單與數據分析頁面
+- [x] 將 CSS 與 JavaScript 分離到獨立資料夾
+- [x] 實作番茄鐘模式、開始暫停、重置與專注模式介面
+- [ ] 完成數據分析實際紀錄與圖表
 
-用實際網頁例子解釋。
-```
+## 3. 本週重要問題
+- [x] Q1：為什麼不應該整個網站全部使用 `<div>`？學到語意化標籤能描述區塊用途。
+- [x] Q2：HTML、CSS 與 JavaScript 檔案如何分工？學到內容、外觀與互動應分離。
+- [x] Q3：畫面中的互動狀態要如何維護？學到可用前端 state 集中管理。
+
+### Q1
+Prompt:
+
+為什麼不應該整個網站全部用 `<div>`？請比較 `<div>`、`<section>`、`<article>`、`<nav>`、`<main>`，並用實際網頁例子解釋。
+
+AI 建議摘要:
+
+語意化標籤除了提供頁面結構，也能幫助瀏覽器、搜尋引擎與螢幕閱讀器理解內容用途。
+
+我原本不知道什麼:
+
+我原本只把 HTML 標籤當成版面容器，不清楚不同標籤代表的語意差異。
+
+我驗證的方法:
+
+檢查 StudyFlow 的 header、main、section、aside、form 等區塊是否能直接描述頁面用途。
+
+最後我採用 / 修改 / 拒絕了什麼:
+
+採用語意化標籤；仍保留 `<div>` 與 `<span>`，但只用在沒有特定語意的通用容器。
+
+### Q2
+Prompt:
+
+請把專案重新整理成容易理解的 HTML、CSS 與 JavaScript 結構。
+
+AI 建議摘要:
+
+把頁面結構放在 HTML，把樣式放在 CSS，把計時與任務互動放在 JavaScript。
+
+我原本不知道什麼:
+
+不同檔案應如何命名與載入，以及如何避免單一檔案變得過長。
+
+我驗證的方法:
+
+確認瀏覽器透過 `<link>` 與 `<script>` 正確載入 `css/style.css` 與 `js/app.js`。
+
+最後我採用 / 修改 / 拒絕了什麼:
+
+採用分離式檔案結構，保留單一入口頁面的方式降低初學者理解成本。
+
+### Q3
+Prompt:
+
+番茄鐘有模式、剩餘秒數、執行狀態與任務等多種資料，如何維護互動狀態？
+
+AI 建議摘要:
+
+使用前端 state 集中保存目前模式、計時秒數、執行狀態與任務資料，再由 UI 更新函式同步畫面。
+
+我原本不知道什麼:
+
+畫面操作若直接改寫多處 DOM，容易讓狀態與顯示不同步。
+
+我驗證的方法:
+
+切換專注、短休息、長休息，並測試開始、暫停、重置與完成時的顯示變化。
+
+最後我採用 / 修改 / 拒絕了什麼:
+
+採用集中式 state，但不把全部資料永久儲存在瀏覽器；只有計時長度等設定使用 localStorage。
+
+## 4. Web Concept of the Week
+語意化 HTML 說明頁面區塊的用途；CSS 負責版面與視覺；JavaScript 負責使用者事件和畫面狀態。三者分工可以讓頁面更容易維護，也讓瀏覽器與輔助科技更容易理解網頁內容。
+
+## 5. Debugging Record
+Problem:
+
+介面中的計時狀態或頁面標籤切換未依預期更新。
+
+Error / symptom:
+
+可能出現計時顯示不一致、模式未切換或內容區塊仍停留在舊頁面。
+
+Root cause:
+
+state、DOM 顯示與事件處理若分別修改，容易漏掉其中一個同步步驟。
+
+How I found it:
+
+透過瀏覽器開發者工具檢查目前文字、class 與 JavaScript state。
+
+Fix:
+
+將畫面更新集中於 `setMode()`、`updateTimer()` 與 `switchTab()` 等函式。
+
+## 6. Security Check
+本週主要介面尚未傳送敏感資料，但後續若加入登入與任務資料，需避免將密碼或 OAuth 客戶端密鑰寫入前端程式。任務資料不應由瀏覽器單方面作為權限判斷。
+
+## 7. Reflection
+這週 AI 最有幫助的地方：
+
+協助拆分 HTML、CSS 與 JavaScript，並以可理解的方式說明語意化標籤。
+
+AI 哪裡講錯、講不清楚或讓我誤判：
+
+AI 若只提供完整程式而不解釋資料流，我會誤以為複製程式就是理解程式。
+
+如果下次自己做，我會：
+
+先畫出畫面區塊與資料流，再開始寫程式；每完成一個互動就用瀏覽器與 DevTools 驗證。
 
 ---
 
@@ -637,6 +741,129 @@ uvicorn server:app --host 0.0.0.0 --port 7777
 > 🎓 **這就是你第一次把自己寫的網站「部署上線」的完整流程！**
 > 未來你可能會用 Nginx、Cloudflare、Docker、Kubernetes 做類似的事，但核心觀念都一樣：
 > **「寫好的東西 → 用伺服器跑起來 → 透過反向代理讓全世界看到」**
+
+---
+
+# W03 Learning Log
+
+## 1. 本週 Project Goal
+將 FastAPI 與靜態檔案透過 uvicorn 啟動，並由課程 IIS 環境提供 HTTPS 公開網址：
+<https://demo.wke.csie.ncnu.edu.tw/s115321011/>
+
+## 2. 本週完成
+- [x] 使用 FastAPI 掛載 HTML、CSS 與 JavaScript 靜態檔案
+- [x] 使用 uvicorn 以指定 host 與 port 啟動服務
+- [x] 設定 README 中的本機及 IIS 部署啟動方式
+- [x] 確認公開網址可存取網站
+- [ ] 加入正式部署前的回滲與錯誤監控
+
+## 3. 本週重要問題
+- [x] Q1：ASGI 與 uvicorn 各自負責什麼？學到伺服器介面與實作的差異。
+- [x] Q2：IIS URL Rewrite 如何讓 HTTPS 子路徑連到內部服務？學到反向代理與 SSL termination。
+- [x] Q3：部署後 CSS 或 JS 顯示 404 時該如何排查？學到子路徑與絕對路徑的差異。
+
+### Q1
+Prompt:
+
+請解釋 ASGI 與 uvicorn 的差異，以及為什麼 FastAPI 使用 ASGI。
+
+AI 建議摘要:
+
+ASGI 是非同步 Web 應用與伺服器的介面規格，uvicorn 是實作該規格並負責接收請求的伺服器。
+
+我原本不知道什麼:
+
+我把框架、伺服器與部署節點當成同一層，不理解各自職責。
+
+我驗證的方法:
+
+用 `python -m uvicorn server:app --host 0.0.0.0 --port 7777` 啟動並用瀏覽器測試。
+
+最後我採用 / 修改 / 拒絕了什麼:
+
+採用 uvicorn 作為本機與課程伺服器的 ASGI 入口。
+
+### Q2
+Prompt:
+
+請說明 IIS、URL Rewrite、ARR 與公開 HTTPS 網址的資料流。
+
+AI 建議摘要:
+
+瀏覽器連到 IIS 443 port，IIS 終止 HTTPS，依學號規則反向代理到 uvicorn 服務。
+
+我原本不知道什麼:
+
+公開網址與後端實際 port 可以不是同一個，IIS 可作為中間轉送層。
+
+我驗證的方法:
+
+透過公開網址開啟 StudyFlow，確認外部 HTTPS 請求可到達內部 uvicorn。
+
+最後我採用 / 修改 / 拒絕了什麼:
+
+採用課程提供的 `/<student_no>/` 路徑與反向代理；內部仍使用 HTTP port 7777。
+
+### Q3
+Prompt:
+
+部署到學號子路徑後，為什麼靜態資源可能變成 404？
+
+AI 建議摘要:
+
+若 HTML 使用 `/css/style.css`，瀏覽器會把路徑指向 IIS 根目錄；子路徑部署應使用相對路徑或正確保留 base path。
+
+我原本不知道什麼:
+
+`/` 開頭路徑是站點根目錄，不等於應用程式子目錄。
+
+我驗證的方法:
+
+檢查瀏覽器 Network 面板的 CSS、JavaScript 請求 URL。
+
+最後我採用 / 修改 / 拒絕了什麼:
+
+沿用相對資源路徑，並讓前端 API 請求依目前 pathname 建立。
+
+## 4. Web Concept of the Week
+部署不是只把檔案複製到伺服器，而是讓瀏覽器、Web Server、應用伺服器與反向代理共同形成可用的資料流。uvicorn 執行 FastAPI；IIS 透過 URL Rewrite/ARR 提供 HTTPS 公開入口；相對路徑則會影響子目錄部署是否正確。
+
+## 5. Debugging Record
+Problem:
+
+啟動第二個開發伺服器時出現 WinError 10013 或連接埠被佔用訊息。
+
+Error / symptom:
+
+終端機顯示無法綁定 port，另一個 Python/Uvicorn 程序已監聽 8000。
+
+Root cause:
+
+開發伺服器已在執行，或先前執行中的程序仍占用相同 port。
+
+How I found it:
+
+使用 `Get-NetTCPConnection -State Listen` 檢查 8000，並確認 PID 與啟動命令。
+
+Fix:
+
+直接使用現有伺服器，或停止 PID 後重新啟動；也可以改用 8001 等未占用的 port。
+
+## 6. Security Check
+公開部署時應使用 HTTPS、把 OAuth client secret 與資料庫路徑等機密移出前端程式、設定 `COOKIE_SECURE=true`、限制 cookie 與登入工作階段範圍，並確保資料庫不公開存取。仍需檢查瀏覽器上傳內容、任務資料隔離與錯誤訊息是否洩漏伺服器資訊。
+
+## 7. Reflection
+這週 AI 最有幫助的地方：
+
+協助釐清 uvicorn、IIS 與 ARR 的職責，以及快速定位 port 8000 占用問題。
+
+AI 哪裡講錯、講不清楚或讓我誤判：
+
+錯誤訊息只說 socket 綁定失敗時，不能直接假設程式必須修改；應先確認是不是已有伺服器正在執行。
+
+如果下次自己做，我會：
+
+先確認 port、啟動模式與公開網址，再檢查反向代理規則和瀏覽器 Network 請求。
 
 ---
 

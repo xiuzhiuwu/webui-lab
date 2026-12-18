@@ -349,6 +349,13 @@
 
   async function initializeAuth() {
     const overlay = $("auth-overlay");
+    if (window.location.protocol === "file:") {
+      overlay.classList.remove("hidden");
+      $("auth-message").textContent =
+        "請透過伺服器開啟：http://localhost:8000；不要直接開啟 HTML 檔案。";
+      $("auth-retry").classList.add("hidden");
+      return;
+    }
     try {
       const configResponse = await apiFetch("auth/config");
       const config = await readJson(configResponse);
